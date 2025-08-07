@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>📚 Magical Books Library</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Fredoka+One:wght@400&family=Nunito:wght@300;400;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <!-- Animated background -->
+    <div class="bg-animation">
+        <div class="star star1"></div>
+        <div class="star star2"></div>
+        <div class="star star3"></div>
+        <div class="star star4"></div>
+        <div class="star star5"></div>
+        <div class="floating-book floating-book1">📖</div>
+        <div class="floating-book floating-book2">📚</div>
+        <div class="floating-book floating-book3">📕</div>
+    </div>
+
+    <!-- Header with magical effects -->
+    <header class="magical-header">
+        <div class="header-content">
+            <h1 class="magic-title">
+                <span class="letter">M</span>
+                <span class="letter">a</span>
+                <span class="letter">g</span>
+                <span class="letter">i</span>
+                <span class="letter">c</span>
+                <span class="letter">a</span>
+                <span class="letter">l</span>
+                <span class="space"> </span>
+                <span class="letter">📚</span>
+                <span class="space"> </span>
+                <span class="letter">L</span>
+                <span class="letter">i</span>
+                <span class="letter">b</span>
+                <span class="letter">r</span>
+                <span class="letter">a</span>
+                <span class="letter">r</span>
+                <span class="letter">y</span>
+            </h1>
+            <p class="subtitle">Where stories come alive ✨</p>
+        </div>
+        <div class="magic-wand">🪄</div>
+    </header>
+
+    <!-- Add book form -->
+    <section class="add-book-section">
+        <div class="form-container">
+            <h2 class="section-title">
+                <span class="icon">✨</span>
+                Add a New Adventure
+                <span class="icon">✨</span>
+            </h2>
+            <form id="bookForm" class="book-form">
+                <div class="form-group">
+                    <input type="text" id="title" placeholder="Book Title" required>
+                    <label for="title">📖 Title</label>
+                </div>
+                <div class="form-group">
+                    <input type="text" id="author" placeholder="Author Name" required>
+                    <label for="author">✍️ Author</label>
+                </div>
+                <div class="form-group">
+                    <input type="number" id="year" placeholder="Year">
+                    <label for="year">📅 Year</label>
+                </div>
+                <div class="form-group">
+                    <input type="text" id="genre" placeholder="Genre">
+                    <label for="genre">🏷️ Genre</label>
+                </div>
+                <div class="form-group">
+                    <input type="number" id="pages" placeholder="Pages">
+                    <label for="pages">📄 Pages</label>
+                </div>
+                <div class="form-group">
+                    <textarea id="description" placeholder="Description"></textarea>
+                    <label for="description">📝 Description</label>
+                </div>
+                <button type="submit" class="magic-button">
+                    <span class="button-text">Add Magic Book</span>
+                    <span class="button-icon">🪄</span>
+                </button>
+            </form>
+        </div>
+    </section>
+
+    <!-- Books library -->
+    <section class="library-section">
+        <h2 class="section-title">
+            <span class="icon">📚</span>
+            Your Magical Collection
+            <span class="icon">📚</span>
+        </h2>
+        <div class="stats-bar">
+            <div class="stat">
+                <span class="stat-number" id="totalBooks">0</span>
+                <span class="stat-label">Books</span>
+            </div>
+            <div class="stat">
+                <span class="stat-number" id="totalPages">0</span>
+                <span class="stat-label">Pages</span>
+            </div>
+            <div class="stat">
+                <span class="stat-number" id="avgYear">-</span>
+                <span class="stat-label">Avg Year</span>
+            </div>
+        </div>
+
+        <!-- THIS IS THE KEY PART - Books Grid Container -->
+        <div id="library" class="library-grid">
+            <div class="loading-spinner">
+                <div class="book-loading">📚</div>
+                <p>Loading magical books...</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Notification system -->
+    <div id="notifications" class="notifications-container"></div>
+
+    <!-- Edit Modal -->
+    <div id="editModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>✨ Edit Your Book</h3>
+                <button class="close-btn" onclick="closeEditModal()">✖️</button>
+            </div>
+            <form id="editForm">
+                <input type="hidden" id="editBookId">
+                <div class="form-group">
+                    <input type="text" id="editTitle" required>
+                    <label>📖 Title</label>
+                </div>
+                <div class="form-group">
+                    <input type="text" id="editAuthor" required>
+                    <label>✍️ Author</label>
+                </div>
+                <div class="form-group">
+                    <input type="number" id="editYear">
+                    <label>📅 Year</label>
+                </div>
+                <div class="form-group">
+                    <input type="text" id="editGenre">
+                    <label>🏷️ Genre</label>
+                </div>
+                <div class="form-group">
+                    <input type="number" id="editPages">
+                    <label>📄 Pages</label>
+                </div>
+                <div class="form-group">
+                    <textarea id="editDescription"></textarea>
+                    <label>📝 Description</label>
+                </div>
+                <button type="submit" class="magic-button">
+                    <span class="button-text">Save Changes</span>
+                    <span class="button-icon">💾</span>
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
